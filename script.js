@@ -1,19 +1,43 @@
+
+/* =========================================
+   MOTIVA CLICK
+   Versão corrigida para GitHub Pages
+   ========================================= */
+
+// Animais: imagens SVG criadas pelo próprio JavaScript.
+// Não dependem de arquivos externos.
+function criarAnimal(emoji, cor) {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+      <ellipse cx="80" cy="142" rx="42" ry="8"
+        fill="#000" opacity=".18"/>
+      <rect x="17" y="17" width="126" height="126"
+        rx="25" fill="${cor}" opacity=".13"/>
+      <text x="80" y="112" font-size="94"
+        text-anchor="middle"
+        font-family="Arial, sans-serif">${emoji}</text>
+    </svg>
+  `;
+
+  return "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(svg);
+}
+
 const gifsAnimais = {
-  lobo: "animais/lobo.png",
-  raposa: "animais/raposa 1.png",
-  tatu: "animais/tatu.png",
-  gato: "animais/Cat.png",
-  abelha: "animais/abelha.png",
-  coelho: "animais/coelho.png",
-  coruja: "animais/coruja.png",
-  calopsita: "animais/parrot grey.png",
-  golfinho: "animais/golfinho.png",
-  raposa1: "animais/raposa 1.png",
-  morcego: "animais/bat.png",
-  pinguim: "animais/pinguim.png",
-  urso_polar: "animais/urso_polar.png",
-  cervo: "animais/cervo.png",
-  tartaruga: "animais/tartaruga.png"
+  lobo: criarAnimal("🐺", "#71869b"),
+  raposa: criarAnimal("🦊", "#e87832"),
+  tatu: criarAnimal("🦔", "#98724f"),
+  gato: criarAnimal("🐈", "#858585"),
+  abelha: criarAnimal("🐝", "#e6b82e"),
+  coelho: criarAnimal("🐇", "#d8d0c5"),
+  coruja: criarAnimal("🦉", "#98724f"),
+  calopsita: criarAnimal("🦜", "#a5a5a5"),
+  golfinho: criarAnimal("🐬", "#529cc8"),
+  morcego: criarAnimal("🦇", "#61516f"),
+  pinguim: criarAnimal("🐧", "#8195a7"),
+  urso_polar: criarAnimal("🐻‍❄️", "#dce7ee"),
+  cervo: criarAnimal("🦌", "#a97849"),
+  tartaruga: criarAnimal("🐢", "#60966b")
 };
 
 // Frases motivacionais
@@ -44,52 +68,15 @@ const finais = [
   "seu esforço importa."
 ];
 
-// Animais em estilo voxel inspirado em Minecraft; todos os arquivos são PNG locais.
-const animaisPorTema = {
-  primavera: {
-    manha: { nome: "Abelha Minecraft", gif: gifsAnimais.abelha },
-    tarde: { nome: "Coelho Minecraft", gif: gifsAnimais.coelho },
-    noite: { nome: "Raposa Minecraft", gif: gifsAnimais.raposa },
-    madrugada: { nome: "Calopsita Minecraft", gif: gifsAnimais.calopsita }
-  },
-  verao: {
-    manha: { nome: "Tatu Minecraft", gif: gifsAnimais.tatu },
-    tarde: { nome: "Golfinho Minecraft", gif: gifsAnimais.golfinho },
-    noite: { nome: "Tartaruga Minecraft", gif: gifsAnimais.tartaruga },
-    madrugada: { nome: "Gato Minecraft", gif: gifsAnimais.gato }
-  },
-  outono: {
-    manha: { nome: "Raposa Minecraft", gif: gifsAnimais.raposa },
-    tarde: { nome: "Cervo Minecraft", gif: gifsAnimais.cervo },
-    noite: { nome: "Morcego Minecraft", gif: gifsAnimais.morcego },
-    madrugada: { nome: "Raposa Minecraft", gif: gifsAnimais.raposa }
-  },
-  inverno: {
-    manha: { nome: "Lobo Minecraft", gif: gifsAnimais.lobo },
-    tarde: { nome: "Urso polar Minecraft", gif: gifsAnimais.urso_polar },
-    noite: { nome: "Pinguim Minecraft", gif: gifsAnimais.pinguim },
-    madrugada: { nome: "Coruja Minecraft", gif: gifsAnimais.coruja }
-  }
-};
-
-const fallbackAnimal = {
-  nome: "Lobo Minecraft",
-  gif: gifsAnimais.lobo
-};
-
-function obterAnimalAtual() {
-  const periodo = document.body.dataset.periodo || obterPeriodo(new Date().getHours());
-  const estacao = document.body.dataset.estacao || obterEstacao(new Date());
-  return (animaisPorTema[estacao] && animaisPorTema[estacao][periodo]) || fallbackAnimal;
-}
-
 function gerarFrase() {
   const inicio = inicios[Math.floor(Math.random() * inicios.length)];
   const meio = meios[Math.floor(Math.random() * meios.length)];
   const final = finais[Math.floor(Math.random() * finais.length)];
+
   return `${inicio} ${meio}; ${final}`;
 }
 
+// Períodos do dia
 function obterPeriodo(hora) {
   if (hora >= 5 && hora < 12) return "manha";
   if (hora >= 12 && hora < 18) return "tarde";
@@ -97,16 +84,62 @@ function obterPeriodo(hora) {
   return "madrugada";
 }
 
-// Estações meteorológicas do hemisfério sul (Brasil), aproximadas pelo calendário.
+// Estações do hemisfério sul
 function obterEstacao(data) {
   const mes = data.getMonth() + 1;
   const dia = data.getDate();
 
-  if ((mes === 12 && dia >= 21) || mes === 1 || mes === 2 || (mes === 3 && dia < 20)) return "verao";
-  if ((mes === 3 && dia >= 20) || mes === 4 || mes === 5 || (mes === 6 && dia < 21)) return "outono";
-  if ((mes === 6 && dia >= 21) || mes === 7 || mes === 8 || (mes === 9 && dia < 22)) return "inverno";
+  if (
+    (mes === 12 && dia >= 21) ||
+    mes === 1 || mes === 2 ||
+    (mes === 3 && dia < 20)
+  ) return "verao";
+
+  if (
+    (mes === 3 && dia >= 20) ||
+    mes === 4 || mes === 5 ||
+    (mes === 6 && dia < 21)
+  ) return "outono";
+
+  if (
+    (mes === 6 && dia >= 21) ||
+    mes === 7 || mes === 8 ||
+    (mes === 9 && dia < 22)
+  ) return "inverno";
+
   return "primavera";
 }
+
+// Animais por estação e horário
+const animaisPorTema = {
+  primavera: {
+    manha: { nome: "Abelha", gif: gifsAnimais.abelha },
+    tarde: { nome: "Coelho", gif: gifsAnimais.coelho },
+    noite: { nome: "Raposa", gif: gifsAnimais.raposa },
+    madrugada: { nome: "Calopsita", gif: gifsAnimais.calopsita }
+  },
+
+  verao: {
+    manha: { nome: "Tatu", gif: gifsAnimais.tatu },
+    tarde: { nome: "Golfinho", gif: gifsAnimais.golfinho },
+    noite: { nome: "Tartaruga", gif: gifsAnimais.tartaruga },
+    madrugada: { nome: "Gato", gif: gifsAnimais.gato }
+  },
+
+  outono: {
+    manha: { nome: "Raposa", gif: gifsAnimais.raposa },
+    tarde: { nome: "Cervo", gif: gifsAnimais.cervo },
+    noite: { nome: "Morcego", gif: gifsAnimais.morcego },
+    madrugada: { nome: "Raposa", gif: gifsAnimais.raposa }
+  },
+
+  inverno: {
+    manha: { nome: "Lobo", gif: gifsAnimais.lobo },
+    tarde: { nome: "Urso polar", gif: gifsAnimais.urso_polar },
+    noite: { nome: "Pinguim", gif: gifsAnimais.pinguim },
+    madrugada: { nome: "Coruja", gif: gifsAnimais.coruja }
+  }
+};
 
 const temas = {
   manha: {
@@ -136,265 +169,271 @@ const nomesEstacoes = {
 
 let estacaoForcada = null;
 let periodoForcado = null;
-
-function atualizarTema() {
-  const agora = new Date();
-  const hora = agora.getHours();
-  const periodo = periodoForcado || obterPeriodo(hora);
-  const estacao = estacaoForcada || obterEstacao(agora);
-
-  // A prévia aplica a paleta correspondente ao período escolhido.
-  const temaVisual = periodoForcado
-    ? (periodoForcado === "manha" ? "claro" : periodoForcado === "tarde" ? "tarde" : "escuro")
-    : (hora >= 6 && hora < 17 ? "claro" : hora >= 17 && hora < 19 ? "tarde" : "escuro");
-
-  document.body.dataset.periodo = periodo;
-  document.body.dataset.estacao = estacao;
-  document.body.dataset.tema = temaVisual;
-  document.body.dataset.mes = String(agora.getMonth() + 1).padStart(2, "0");
-  document.documentElement.style.colorScheme = temaVisual === "claro" ? "light" : "dark";
-  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-  if (metaThemeColor) {
-    metaThemeColor.setAttribute(
-      "content",
-      temaVisual === "claro" ? "#f5a044" : temaVisual === "tarde" ? "#71331f" : "#080808"
-    );
-  }
-
-  // O GIF representa a estação do mês; a paleta muda mês a mês e também
-  // recebe o tratamento de luz correspondente ao horário.
-  const gifsEstacao = {
-    primavera: "https://media1.tenor.com/m/Nerb6mLfQsMAAAAd/spring.gif",
-    verao: "https://media1.tenor.com/m/fK-bWSH_hdUAAAAd/sun-sunset.gif",
-    outono: "https://media1.tenor.com/m/iuBOwuUcFukAAAAd/autumn-fall.gif",
-    inverno: "https://media1.tenor.com/m/p16IesNuZ5gAAAAd/winter-snow.gif"
-  };
-  const gifFundo = document.getElementById("gifFundo");
-  const gifEscolhido = gifsEstacao[estacao];
-  if (gifFundo.dataset.gifAtual !== gifEscolhido) {
-    gifFundo.style.backgroundImage = `url("${gifEscolhido}")`;
-    gifFundo.dataset.gifAtual = gifEscolhido;
-  }
-
-  const tema = temas[periodo];
-  document.getElementById("saudacao").textContent = tema.saudacao;
-  document.getElementById("contexto").textContent =
-    `${agora.toLocaleDateString("pt-BR", { day: "numeric", month: "long" })} · ${nomesEstacoes[estacao]} · ${temaVisual === "claro" ? "Dia" : temaVisual === "tarde" ? "Fim de tarde" : "Noite"}`;
-  document.getElementById("notaTema").textContent =
-    `${tema.texto} Visual automático para ${temaVisual === "claro" ? "o dia" : temaVisual === "tarde" ? "o fim de tarde" : "a noite"}. Estação: ${nomesEstacoes[estacao]}.`;
-}
+let animalEscolhidoManualmente = false;
+let ultimoAnimal = null;
 
 document.addEventListener("DOMContentLoaded", () => {
+
   const animalImg = document.getElementById("dragao");
   const mensagem = document.getElementById("mensagem");
   const select = document.getElementById("selectDragao");
   const auto = document.getElementById("autoTroca");
   const botao = document.getElementById("botaoMotivar");
+
   const efeitosClima = document.getElementById("efeitosClima");
+  const gifFundo = document.getElementById("gifFundo");
+
   const selectMusica = document.getElementById("selectMusica");
   const spotifyPlayer = document.getElementById("spotifyPlayer");
   const abrirSpotify = document.getElementById("abrirSpotify");
+
   const musicaAnterior = document.getElementById("musicaAnterior");
   const proximaMusica = document.getElementById("proximaMusica");
+
+  if (!animalImg || !mensagem || !select || !auto || !botao) {
+    console.error("Erro: elementos principais do Motiva Click não encontrados.");
+    return;
+  }
+
+  // Corrige imediatamente a imagem inicial quebrada do HTML.
+  animalImg.removeAttribute("src");
+  animalImg.style.display = "block";
+
+  // Músicas do Spotify
   const musicasSpotify = [
-    "5ocaSy7KaqSUyMshAGtDoQ", "2EBATHfPA3vgHpXidlUHwj",
-    "45DdNOqLCNfdgOCUJEsypo", "3qwGp87KBOa6S3eDLsm224",
-    "3gmn76fCtpDazGMnN0QMHX", "3clPsjTbx4UOPMeQn7FZkV"
+    "5ocaSy7KaqSUyMshAGtDoQ",
+    "2EBATHfPA3vgHpXidlUHwj",
+    "45DdNOqLCNfdgOCUJEsypo",
+    "3qwGp87KBOa6S3eDLsm224",
+    "3gmn76fCtpDazGMnN0QMHX",
+    "3clPsjTbx4UOPMeQn7FZkV"
   ];
+
   let indiceMusica = 0;
-  let cliquesClima = 0;
 
   function trocarMusica(indice) {
-    indiceMusica = (indice + musicasSpotify.length) % musicasSpotify.length;
-    const id = musicasSpotify[indiceMusica];
-    selectMusica.value = String(indiceMusica);
-    spotifyPlayer.src = `https://open.spotify.com/embed/track/${id}?utm_source=generator`;
-    abrirSpotify.href = `https://open.spotify.com/track/${id}`;
-  }
-  selectMusica.addEventListener("change", () => trocarMusica(Number(selectMusica.value)));
-  musicaAnterior.addEventListener("click", () => trocarMusica(indiceMusica - 1));
-  proximaMusica.addEventListener("click", () => trocarMusica(indiceMusica + 1));
+    if (!spotifyPlayer || !selectMusica || !abrirSpotify) return;
 
-  // Cada clique real em "Me motiva!" dispara um clima animado, variando com a estação.
+    indiceMusica =
+      (indice + musicasSpotify.length) % musicasSpotify.length;
+
+    const id = musicasSpotify[indiceMusica];
+
+    selectMusica.value = String(indiceMusica);
+
+    spotifyPlayer.src =
+      `https://open.spotify.com/embed/track/${id}?utm_source=generator`;
+
+    abrirSpotify.href =
+      `https://open.spotify.com/track/${id}`;
+  }
+
+  if (selectMusica) {
+    selectMusica.addEventListener("change", () => {
+      trocarMusica(Number(selectMusica.value));
+    });
+  }
+
+  if (musicaAnterior) {
+    musicaAnterior.addEventListener("click", () => {
+      trocarMusica(indiceMusica - 1);
+    });
+  }
+
+  if (proximaMusica) {
+    proximaMusica.addEventListener("click", () => {
+      trocarMusica(indiceMusica + 1);
+    });
+  }
+
+  // Atualização do animal
+  function obterAnimalAtual() {
+    const periodo =
+      document.body.dataset.periodo ||
+      obterPeriodo(new Date().getHours());
+
+    const estacao =
+      document.body.dataset.estacao ||
+      obterEstacao(new Date());
+
+    return animaisPorTema[estacao][periodo];
+  }
+
+  function preencherSelect(estacao) {
+    select.replaceChildren();
+
+    const animais = animaisPorTema[estacao];
+
+    Object.entries(animais).forEach(([periodo, dados]) => {
+      const option = document.createElement("option");
+
+      option.value = dados.gif;
+      option.textContent = `${dados.nome} (${periodo})`;
+
+      select.appendChild(option);
+    });
+  }
+
+  function mostrarAnimal(animal) {
+    if (!animal) return;
+
+    animalImg.src = animal.gif;
+    animalImg.alt = `${animal.nome} animado`;
+
+    animalImg.onerror = () => {
+      console.error("Não foi possível carregar o animal:", animal.nome);
+    };
+  }
+
+  function atualizarAnimal(forcar = false) {
+    const estacao =
+      estacaoForcada || obterEstacao(new Date());
+
+    const animal = obterAnimalAtual();
+
+    preencherSelect(estacao);
+
+    if (!animalEscolhidoManualmente || forcar) {
+      mostrarAnimal(animal);
+      select.value = animal.gif;
+    }
+  }
+
+  // Tema visual
+  function atualizarTema() {
+    const agora = new Date();
+    const hora = agora.getHours();
+
+    const periodo = periodoForcado || obterPeriodo(hora);
+    const estacao = estacaoForcada || obterEstacao(agora);
+
+    const temaVisual = periodoForcado
+      ? (
+          periodoForcado === "manha" ? "claro" :
+          periodoForcado === "tarde" ? "tarde" : "escuro"
+        )
+      : (
+          hora >= 6 && hora < 17 ? "claro" :
+          hora >= 17 && hora < 19 ? "tarde" : "escuro"
+        );
+
+    document.body.dataset.periodo = periodo;
+    document.body.dataset.estacao = estacao;
+    document.body.dataset.tema = temaVisual;
+
+    document.documentElement.style.colorScheme =
+      temaVisual === "claro" ? "light" : "dark";
+
+    const metaThemeColor =
+      document.querySelector('meta[name="theme-color"]');
+
+    if (metaThemeColor) {
+      metaThemeColor.content =
+        temaVisual === "claro" ? "#f5a044" :
+        temaVisual === "tarde" ? "#71331f" : "#080808";
+    }
+
+    const gifsEstacao = {
+      primavera: "https://media1.tenor.com/m/Nerb6mLfQsMAAAAd/spring.gif",
+      verao: "https://media1.tenor.com/m/fK-bWSH_hdUAAAAd/sun-sunset.gif",
+      outono: "https://media1.tenor.com/m/iuBOwuUcFukAAAAd/autumn-fall.gif",
+      inverno: "https://media1.tenor.com/m/p16IesNuZ5gAAAAd/winter-snow.gif"
+    };
+
+    if (gifFundo) {
+      const gifEscolhido = gifsEstacao[estacao];
+
+      if (gifFundo.dataset.gifAtual !== gifEscolhido) {
+        gifFundo.style.backgroundImage =
+          `url("${gifEscolhido}")`;
+
+        gifFundo.dataset.gifAtual = gifEscolhido;
+      }
+    }
+
+    const tema = temas[periodo];
+
+    document.getElementById("saudacao").textContent =
+      tema.saudacao;
+
+    document.getElementById("contexto").textContent =
+      `${agora.toLocaleDateString("pt-BR", {
+        day: "numeric",
+        month: "long"
+      })} · ${nomesEstacoes[estacao]} · ${
+        temaVisual === "claro" ? "Dia" :
+        temaVisual === "tarde" ? "Fim de tarde" : "Noite"
+      }`;
+
+    document.getElementById("notaTema").textContent =
+      `${tema.texto} Estação: ${nomesEstacoes[estacao]}.`;
+
+    atualizarAnimal();
+  }
+
+  // Efeitos de clima
   const climasPorEstacao = {
     primavera: ["petalas", "chuva", "sol"],
     verao: ["sol", "chuva", "sol"],
     outono: ["folhas", "chuva", "vento"],
     inverno: ["neve", "chuva", "vento"]
   };
+
   const simbolosClima = {
-    chuva: ["💧", "💧", "💧", "💧"], sol: ["☀️", "✨", "☀️"],
-    folhas: ["🍂", "🍁", "🍂", "🍃"], neve: ["❄️", "❄️", "❅", "❄️"],
-    petalas: ["🌸", "🌷", "🌸", "🌼"], vento: ["🍃", "﹏", "🍃"]
+    chuva: ["💧", "💧", "💧", "💧"],
+    sol: ["☀️", "✨", "☀️"],
+    folhas: ["🍂", "🍁", "🍃"],
+    neve: ["❄️", "❄️", "❅"],
+    petalas: ["🌸", "🌷", "🌼"],
+    vento: ["🍃", "﹏", "🍃"]
   };
+
+  let cliquesClima = 0;
+
   function ativarClimaDoClique() {
-    const estacao = document.body.dataset.estacao || obterEstacao(new Date());
-    const opcoes = climasPorEstacao[estacao] || climasPorEstacao.primavera;
+    if (!efeitosClima) return;
+
+    const estacao = document.body.dataset.estacao;
+    const opcoes = climasPorEstacao[estacao] ||
+      climasPorEstacao.primavera;
+
     const clima = opcoes[cliquesClima % opcoes.length];
     cliquesClima++;
+
     efeitosClima.dataset.clima = clima;
     efeitosClima.replaceChildren();
+
     const simbolos = simbolosClima[clima];
     const total = clima === "chuva" ? 34 : 18;
+
     for (let i = 0; i < total; i++) {
       const particula = document.createElement("span");
+
       particula.className = `particula particula-${clima}`;
-      particula.textContent = simbolos[i % simbolos.length];
+      particula.textContent =
+        simbolos[i % simbolos.length];
+
       particula.style.left = `${Math.random() * 100}%`;
-      particula.style.animationDelay = `${Math.random() * 1.2}s`;
-      particula.style.animationDuration = `${2.2 + Math.random() * 2.5}s`;
-      particula.style.setProperty("--deslocamento", `${Math.round(Math.random() * 160 - 80)}px`);
+      particula.style.animationDelay =
+        `${Math.random() * 1.2}s`;
+
+      particula.style.animationDuration =
+        `${2.2 + Math.random() * 2.5}s`;
+
+      particula.style.setProperty(
+        "--deslocamento",
+        `${Math.round(Math.random() * 160 - 80)}px`
+      );
+
       efeitosClima.appendChild(particula);
     }
-    window.setTimeout(() => efeitosClima.replaceChildren(), 6000);
+
+    setTimeout(() => {
+      efeitosClima.replaceChildren();
+    }, 6000);
   }
 
-  let animalEscolhidoManualmente = false;
-
-  // Easter egg: cinco cliques no "o" do logo liberam a troca manual de estação.
-  const easterEggO = document.getElementById("easterEggO");
-  const painelEstacoes = document.getElementById("painelEstacoes");
-  const selectEstacao = document.getElementById("selectEstacao");
-  const fecharEstacoes = document.getElementById("fecharEstacoes");
-  let cliquesNoO = 0;
-  let easterEggLiberado = false;
-
-  easterEggO.setAttribute("role", "button");
-  easterEggO.setAttribute("tabindex", "0");
-  easterEggO.setAttribute("aria-label", 'Clique cinco vezes para liberar a troca de estação');
-
-  function contarCliqueNoO() {
-    if (easterEggLiberado) {
-      painelHorarios.hidden = true;
-      painelEstacoes.hidden = false;
-      return;
-    }
-    cliquesNoO += 1;
-    easterEggO.style.transform = `scale(${1 + cliquesNoO * 0.04})`;
-    if (cliquesNoO >= 5) {
-      easterEggLiberado = true;
-      painelHorarios.hidden = true;
-      painelEstacoes.hidden = false;
-      selectEstacao.value = document.body.dataset.estacao || "primavera";
-      mensagem.textContent = "✨ Easter egg desbloqueado! Agora você pode trocar a estação do ano.";
-      painelEstacoes.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  }
-
-  easterEggO.addEventListener("click", contarCliqueNoO);
-  easterEggO.addEventListener("keydown", (evento) => {
-    if (evento.key === "Enter" || evento.key === " ") {
-      evento.preventDefault();
-      contarCliqueNoO();
-    }
-  });
-
-  // Segundo easter egg: cinco cliques no indicador do topo liberam a prévia de horários.
-  const contexto = document.getElementById("contexto");
-  const painelHorarios = document.getElementById("painelHorarios");
-  const selectHorario = document.getElementById("selectHorario");
-  const fecharHorarios = document.getElementById("fecharHorarios");
-  const horarioAutomatico = document.getElementById("horarioAutomatico");
-  let cliquesNoContexto = 0;
-  let horarioEggLiberado = false;
-
-  contexto.setAttribute("role", "button");
-  contexto.setAttribute("tabindex", "0");
-  contexto.setAttribute("title", "Um detalhe escondido...");
-  contexto.setAttribute("aria-label", "Clique cinco vezes para testar as cores de outros horários");
-
-  function contarCliqueNoContexto() {
-    if (horarioEggLiberado) {
-      painelEstacoes.hidden = true;
-      painelHorarios.hidden = false;
-      return;
-    }
-    cliquesNoContexto += 1;
-    contexto.style.transform = `scale(${1 + cliquesNoContexto * 0.025})`;
-    if (cliquesNoContexto >= 5) {
-      horarioEggLiberado = true;
-      painelEstacoes.hidden = true;
-      painelHorarios.hidden = false;
-      selectHorario.value = periodoForcado || obterPeriodo(new Date().getHours());
-      mensagem.textContent = "🕰️ Easter egg desbloqueado! Experimente as cores de cada horário.";
-      painelHorarios.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  }
-
-  contexto.addEventListener("click", contarCliqueNoContexto);
-  contexto.addEventListener("keydown", (evento) => {
-    if (evento.key === "Enter" || evento.key === " ") {
-      evento.preventDefault();
-      contarCliqueNoContexto();
-    }
-  });
-
-  selectHorario.addEventListener("change", () => {
-    periodoForcado = selectHorario.value;
-    atualizarTema();
-    atualizarAnimal(true);
-    mensagem.textContent = `Prévia ativada: ${selectHorario.options[selectHorario.selectedIndex].textContent}.`;
-  });
-
-  horarioAutomatico.addEventListener("click", () => {
-    periodoForcado = null;
-    selectHorario.value = obterPeriodo(new Date().getHours());
-    atualizarTema();
-    atualizarAnimal(true);
-    mensagem.textContent = "Relógio automático restaurado. O site voltou a acompanhar seu horário.";
-  });
-
-  fecharHorarios.addEventListener("click", () => {
-    painelHorarios.hidden = true;
-  });
-
-  selectEstacao.addEventListener("change", () => {
-    estacaoForcada = selectEstacao.value;
-    atualizarTema();
-    atualizarAnimal(true);
-  });
-
-  fecharEstacoes.addEventListener("click", () => {
-    painelEstacoes.hidden = true;
-  });
-
-  animalImg.addEventListener("error", () => {
-    if (animalImg.src !== gifsAnimais.gato) {
-      animalImg.src = gifsAnimais.lobo;
-      animalImg.alt = "Lobo Minecraft";
-    }
-  });
-  let chaveTemaAnterior = "";
-
-  function atualizarAnimal(force = false) {
-    const periodo = document.body.dataset.periodo || obterPeriodo(new Date().getHours());
-    const estacao = document.body.dataset.estacao || obterEstacao(new Date());
-    const chaveTema = `${estacao}-${periodo}`;
-
-    if (!force && chaveTema === chaveTemaAnterior) return;
-    chaveTemaAnterior = chaveTema;
-
-    const animal = obterAnimalAtual();
-    if (!animalEscolhidoManualmente || force) {
-      animalImg.src = animal.gif;
-      animalImg.alt = animal.nome;
-      select.value = animal.gif;
-    }
-
-    // Lista todos os animais do tema para permitir escolher outro manualmente.
-    select.replaceChildren();
-    Object.entries(animaisPorTema[estacao] || {}).forEach(([periodoAnimal, dados]) => {
-      const option = document.createElement("option");
-      option.value = dados.gif;
-      option.textContent = `${dados.nome} (${periodoAnimal})`;
-      select.appendChild(option);
-    });
-
-    const animalAtual = obterAnimalAtual();
-    const optionAtual = [...select.options].find(option => option.value === animalAtual.gif);
-    if (optionAtual && !animalEscolhidoManualmente) select.value = animalAtual.gif;
-  }
-
+  // Movimento do animal seguindo o mouse
   if (window.matchMedia("(pointer: fine)").matches) {
     document.addEventListener("pointermove", (evento) => {
       animalImg.style.left = `${evento.clientX}px`;
@@ -404,51 +443,150 @@ document.addEventListener("DOMContentLoaded", () => {
     animalImg.classList.add("dragao-mobile");
   }
 
+  // Troca manual de animal
+  select.addEventListener("change", () => {
+    animalEscolhidoManualmente = true;
+
+    const opcao = select.options[select.selectedIndex];
+
+    mostrarAnimal({
+      gif: select.value,
+      nome: opcao ? opcao.textContent : "Animal"
+    });
+  });
+
+  // Botão de motivação
   botao.addEventListener("click", () => {
     mensagem.textContent = gerarFrase();
+
     ativarClimaDoClique();
 
     if (auto.checked) {
       animalEscolhidoManualmente = false;
-      const estacao = document.body.dataset.estacao || obterEstacao(new Date());
-      const lista = Object.values(animaisPorTema[estacao] || {});
-      if (lista.length > 0) {
-        // Cicla para o próximo animal da estação atual
-        const valorAtual = select.value || animalImg.getAttribute("src") || "";
-        let indice = lista.findIndex(a => a.gif === valorAtual);
-        if (indice < 0) indice = 0;
-        const proximo = lista[(indice + 1) % lista.length];
-        animalImg.src = proximo.gif;
-        animalImg.alt = proximo.nome;
 
-        select.replaceChildren();
-        Object.entries(animaisPorTema[estacao] || {}).forEach(([periodoAnimal, dados]) => {
-          const option = document.createElement("option");
-          option.value = dados.gif;
-          option.textContent = `${dados.nome} (${periodoAnimal})`;
-          select.appendChild(option);
-        });
-        select.value = proximo.gif;
-      } else {
-        atualizarAnimal(true);
+      const estacao =
+        document.body.dataset.estacao ||
+        obterEstacao(new Date());
+
+      const lista = Object.values(animaisPorTema[estacao]);
+
+      let indice = lista.findIndex(
+        animal => animal.gif === animalImg.src
+      );
+
+      if (indice < 0 || lista.length < 2) {
+        indice = -1;
       }
+
+      const proximo = lista[(indice + 1) % lista.length];
+
+      mostrarAnimal(proximo);
+      select.value = proximo.gif;
     }
   });
 
-  select.addEventListener("change", () => {
-    animalEscolhidoManualmente = true;
-    animalImg.src = select.value;
-    const selectedOption = select.options[select.selectedIndex];
-    animalImg.alt = selectedOption ? selectedOption.textContent : "Animal animado";
-  });
+  // Primeiro easter egg: cinco cliques no O
+  const easterEggO = document.getElementById("easterEggO");
+  const painelEstacoes = document.getElementById("painelEstacoes");
+  const selectEstacao = document.getElementById("selectEstacao");
+  const fecharEstacoes = document.getElementById("fecharEstacoes");
 
-  // Chama a atualização de tema original e depois atualiza o animal correspondente.
-  const atualizarTemaOriginal = atualizarTema;
-  atualizarTema = function() {
-    atualizarTemaOriginal();
-    atualizarAnimal();
-  };
+  let cliquesNoO = 0;
 
+  if (easterEggO) {
+    easterEggO.addEventListener("click", () => {
+      cliquesNoO++;
+
+      if (cliquesNoO >= 5 && painelEstacoes) {
+        painelEstacoes.hidden = false;
+        selectEstacao.value =
+          estacaoForcada || obterEstacao(new Date());
+
+        mensagem.textContent =
+          "✨ Easter egg desbloqueado! Escolha sua estação.";
+      }
+    });
+  }
+
+  if (selectEstacao) {
+    selectEstacao.addEventListener("change", () => {
+      estacaoForcada = selectEstacao.value;
+      animalEscolhidoManualmente = false;
+
+      atualizarTema();
+      atualizarAnimal(true);
+    });
+  }
+
+  if (fecharEstacoes) {
+    fecharEstacoes.addEventListener("click", () => {
+      painelEstacoes.hidden = true;
+    });
+  }
+
+  // Segundo easter egg: cinco cliques no contexto
+  const contexto = document.getElementById("contexto");
+  const painelHorarios = document.getElementById("painelHorarios");
+  const selectHorario = document.getElementById("selectHorario");
+  const fecharHorarios = document.getElementById("fecharHorarios");
+  const horarioAutomatico = document.getElementById("horarioAutomatico");
+
+  let cliquesNoContexto = 0;
+
+  if (contexto) {
+    contexto.addEventListener("click", () => {
+      cliquesNoContexto++;
+
+      if (cliquesNoContexto >= 5 && painelHorarios) {
+        painelHorarios.hidden = false;
+
+        selectHorario.value =
+          periodoForcado || obterPeriodo(new Date().getHours());
+
+        mensagem.textContent =
+          "🕰️ Easter egg desbloqueado! Teste os horários.";
+      }
+    });
+  }
+
+  if (selectHorario) {
+    selectHorario.addEventListener("change", () => {
+      periodoForcado = selectHorario.value;
+
+      animalEscolhidoManualmente = false;
+
+      atualizarTema();
+      atualizarAnimal(true);
+    });
+  }
+
+  if (horarioAutomatico) {
+    horarioAutomatico.addEventListener("click", () => {
+      periodoForcado = null;
+
+      atualizarTema();
+      atualizarAnimal(true);
+
+      mensagem.textContent =
+        "Relógio automático restaurado.";
+    });
+  }
+
+  if (fecharHorarios) {
+    fecharHorarios.addEventListener("click", () => {
+      painelHorarios.hidden = true;
+    });
+  }
+
+  // Inicialização
   atualizarTema();
-  window.setInterval(atualizarTema, 60 * 1000);
+  atualizarAnimal(true);
+
+  // Atualiza o tema a cada minuto
+  setInterval(() => {
+    if (!estacaoForcada && !periodoForcado) {
+      atualizarTema();
+    }
+  }, 60000);
+
 });
